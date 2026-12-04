@@ -4,7 +4,7 @@
     {
       "label": "domlink: flash line",
       "type": "shell",
-      "command": "npx domlink flash \"${relativeFile}:${lineNumber}\"",
+      "command": "npx @domlink/domlink flash \"${relativeFile}:${lineNumber}\"",
       "options": {
         "cwd": "${workspaceFolder}/playground"
       },

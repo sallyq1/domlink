@@ -9,7 +9,7 @@ export { getBridge } from './plugin/unplugin.js'
  * @example
  * ```ts
  * import { defineConfig } from 'vite'
- * import domlink from 'domlink/vite'
+ * import domlink from '@domlink/domlink/vite'
  *
  * export default defineConfig({
  *   plugins: [domlink()],

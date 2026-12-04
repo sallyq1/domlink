@@ -16,8 +16,8 @@ const markInner = fs
   .replace(/<\/svg>\s*$/, '')
 
 const size = 512
-const logoW = 70
-const logoH = 34
+const logoW = 60
+const logoH = 36
 const scale = (size * 0.58) / logoW
 const x = (size - logoW * scale) / 2
 const y = (size - logoH * scale) / 2

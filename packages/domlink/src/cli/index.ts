@@ -16,9 +16,9 @@ Options for flash:
   --host <host>                  Dev server host (default: localhost)
 
 Examples:
-  npx domlink init
-  npx domlink flash src/App.tsx:42
-  npx domlink flash src/App.tsx:42 --port 5173
+  npx @domlink/domlink init
+  npx @domlink/domlink flash src/App.tsx:42
+  npx @domlink/domlink flash src/App.tsx:42 --port 5173
 `)
 }
 

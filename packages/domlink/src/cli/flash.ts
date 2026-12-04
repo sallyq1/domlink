@@ -17,7 +17,7 @@ async function tryFlash(host: string, port: number, loc: string): Promise<boolea
 
 export async function runFlash(loc: string, opts: { port?: number; host?: string; cwd?: string } = {}) {
   if (!loc) {
-    console.error('Usage: npx domlink flash <file:line>')
+    console.error('Usage: npx @domlink/domlink flash <file:line>')
     process.exitCode = 1
     return
   }
@@ -61,7 +61,7 @@ export async function runFlash(loc: string, opts: { port?: number; host?: string
   console.error(
     `Could not reach a domlink server.\n` +
       `Make sure your app is running with the domlink plugin, then retry.\n` +
-      `Tip: npx domlink flash ${normalized} --port 5173`,
+      `Tip: npx @domlink/domlink flash ${normalized} --port 5173`,
   )
   process.exitCode = 1
 }

@@ -28,7 +28,7 @@ const VSCODE_TASKS = {
       label: 'domlink: flash line',
       type: 'shell',
       command:
-        'npx domlink flash "${relativeFile}:${lineNumber}"',
+        'npx @domlink/domlink flash "${relativeFile}:${lineNumber}"',
       problemMatcher: [],
       presentation: {
         reveal: 'silent',
@@ -71,7 +71,7 @@ function injectViteConfig(root: string, configRel: string | null): string {
 
   if (!fs.existsSync(configFile)) {
     const content = `import { defineConfig } from 'vite'
-import domlink from 'domlink/vite'
+import domlink from '@domlink/domlink/vite'
 
 export default defineConfig({
   plugins: [domlink()],
@@ -89,10 +89,10 @@ export default defineConfig({
 
   // Add import
   if (
-    !src.includes("from 'domlink/vite'") &&
-    !src.includes('from "domlink/vite"')
+    !src.includes("from '@domlink/domlink/vite'") &&
+    !src.includes('from "@domlink/domlink/vite"')
   ) {
-    const importLine = `import domlink from 'domlink/vite'\n`
+    const importLine = `import domlink from '@domlink/domlink/vite'\n`
     if (/^import\s/m.test(src)) {
       // After last import
       const lines = src.split('\n')
@@ -144,7 +144,7 @@ function injectNextConfig(root: string, configRel: string | null): string {
  * domlink: For Next.js, install and add the webpack plugin via unplugin:
  *
  *   // next.config.js
- *   const domlink = require('domlink/webpack')
+ *   const domlink = require('@domlink/domlink/webpack')
  *   module.exports = {
  *     webpack(config, { dev }) {
  *       if (dev) config.plugins.push(domlink())
@@ -152,7 +152,7 @@ function injectNextConfig(root: string, configRel: string | null): string {
  *     },
  *   }
  *
- * Or use the Vite-based Next experimental setup with domlink/vite.
+ * Or use the Vite-based Next experimental setup with @domlink/domlink/vite.
  */
 `
   if (!fs.existsSync(configFile)) {
@@ -179,7 +179,7 @@ function injectNuxtConfig(root: string, configRel: string | null): string {
   if (!fs.existsSync(configFile)) {
     fs.writeFileSync(
       configFile,
-      `import domlink from 'domlink/nuxt'
+      `import domlink from '@domlink/domlink/nuxt'
 
 export default defineNuxtConfig({
   // @ts-expect-error unplugin nuxt integration
@@ -197,8 +197,8 @@ export default defineNuxtConfig({
     return configRel!
   }
 
-  if (!src.includes("from 'domlink/nuxt'")) {
-    src = `import domlink from 'domlink/nuxt'\n` + src
+  if (!src.includes("from '@domlink/domlink/nuxt'")) {
+    src = `import domlink from '@domlink/domlink/nuxt'\n` + src
   }
   if (/modules\s*:\s*\[/.test(src)) {
     src = src.replace(/modules\s*:\s*\[/, 'modules: [domlink(), ')
@@ -371,16 +371,16 @@ function ensureDependency(root: string) {
     devDependencies?: Record<string, string>
   }
   const all = { ...pkg.dependencies, ...pkg.devDependencies }
-  if (all['domlink']) {
-    log('domlink already in package.json')
+  if (all['@domlink/domlink']) {
+    log('@domlink/domlink already in package.json')
     return
   }
   pkg.devDependencies = {
     ...(pkg.devDependencies || {}),
-    'domlink': '^0.1.0',
+    '@domlink/domlink': '^0.1.0',
   }
   fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n', 'utf8')
-  log('Added domlink to devDependencies — run npm install')
+  log('Added @domlink/domlink to devDependencies — run npm install')
 }
 
 export async function runInit(cwd = process.cwd()) {
@@ -408,7 +408,7 @@ export async function runInit(cwd = process.cwd()) {
       log(`Configured ${touched}`)
       break
     case 'webpack':
-      log('Webpack detected — add domlink/webpack to your plugins and wire /__domlink middleware in devServer.setupMiddlewares. See README.')
+      log('Webpack detected — add @domlink/domlink/webpack to your plugins and wire /__domlink middleware in devServer.setupMiddlewares. See README.')
       touched = detected.configFile || 'webpack.config.js'
       break
     case 'html':
@@ -426,7 +426,7 @@ export async function runInit(cwd = process.cwd()) {
   console.log(`
 Done. Next steps:
 
-  1. npm install                 # if domlink was just added
+  1. npm install                 # if @domlink/domlink was just added
   2. Reload the Cursor/VS Code window  (Cmd/Ctrl+Shift+P → "Reload Window")
   3. Restart your dev server
   4. Browser: Alt+Click a UI element → jumps to code with a line flash

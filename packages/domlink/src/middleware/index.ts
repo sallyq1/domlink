@@ -30,7 +30,7 @@ export interface DomlinkBridge {
 
 function findClientScriptPath(): string | null {
   const candidates = [
-    path.join(process.cwd(), 'node_modules/domlink/dist/client.iife.js'),
+    path.join(process.cwd(), 'node_modules/@domlink/domlink/dist/client.iife.js'),
     path.join(process.cwd(), '../packages/domlink/dist/client.iife.js'),
     path.join(process.cwd(), 'packages/domlink/dist/client.iife.js'),
     path.join(process.cwd(), 'dist/client.iife.js'),

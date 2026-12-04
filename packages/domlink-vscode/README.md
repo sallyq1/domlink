@@ -2,13 +2,13 @@
 
 Click a DOM element in the browser to jump to that spot in your code, or click a line in your editor to see where it lives in the DOM. A simple way to see what you’re working on.
 
-Companion for [`domlink`](https://www.npmjs.com/package/domlink).
+Companion for [`domlink`](https://www.npmjs.com/package/@domlink/domlink).
 
 ## Requirements
 
 ```bash
-npm i -D domlink
-npx domlink init
+npm i -D @domlink/domlink
+npx @domlink/domlink init
 ```
 
 Then start your dev server (`npm run dev`).
@@ -33,5 +33,5 @@ Also available as **Ctrl+Alt+F** (Windows/Linux) or **Cmd+Alt+F** (Mac).
 
 ## Links
 
-- npm: https://www.npmjs.com/package/domlink
+- npm: https://www.npmjs.com/package/@domlink/domlink
 - GitHub: https://github.com/sallyq1/domlink

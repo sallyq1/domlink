@@ -1,9 +1,9 @@
 {
-  "name": "domlink",
+  "name": "@domlink/domlink",
   "version": "0.1.0",
   "description": "Click a DOM element to jump to the code, or click code to find it in the DOM, so you can easily see what you’re working on.",
   "license": "MIT",
-  "author": "sallyqalawi",
+  "author": "domlink",
   "repository": {
     "type": "git",
     "url": "https://github.com/sallyq1/domlink.git"
@@ -20,7 +20,10 @@
   ],
   "type": "module",
   "bin": {
-    "domlink": "./bin/domlink.js"
+    "domlink": "bin/domlink.js"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

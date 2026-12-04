@@ -12,6 +12,13 @@ export default function App() {
           <a href="#setup">Setup</a>
           <a href="#usage">Usage</a>
           <a
+            href="https://www.npmjs.com/package/@domlink/domlink"
+            target="_blank"
+            rel="noreferrer"
+          >
+            npm
+          </a>
+          <a
             href="https://github.com/sallyq1/domlink"
             target="_blank"
             rel="noreferrer"
@@ -53,8 +60,8 @@ export default function App() {
               <strong>Install domlink</strong>
               <div className="step-body">
                 <pre className="code-block">
-                  <code>{`npm i -D domlink
-npx domlink init`}</code>
+                  <code>{`npm i -D @domlink/domlink
+npx @domlink/domlink init`}</code>
                 </pre>
                 <p>
                   <code>init</code> detects your bundler, injects the Vite
@@ -75,7 +82,7 @@ npx domlink init`}</code>
                 <pre className="code-block">
                   <code>{`import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import domlink from 'domlink/vite'
+import domlink from '@domlink/domlink/vite'
 
 export default defineConfig({
   plugins: [domlink(), react()],
@@ -146,7 +153,7 @@ export default defineConfig({
                 <li>
                   <strong>Install the companion extension</strong>
                   <p>
-                    <code>npx domlink init</code> installs it for Cursor/VS
+                    <code>npx @domlink/domlink init</code> installs it for Cursor/VS
                     Code. After install, reload the window once.
                   </p>
                 </li>
@@ -162,7 +169,7 @@ export default defineConfig({
                   <strong>Optional CLI</strong>
                   <p>Same thing from a terminal:</p>
                   <pre className="code-block">
-                    <code>npx domlink flash src/App.tsx:12</code>
+                    <code>npx @domlink/domlink flash src/App.tsx:12</code>
                   </pre>
                 </li>
               </ol>

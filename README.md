@@ -3,13 +3,13 @@
 Click a DOM element in the browser to jump to that spot in your code or click a line in your editor to see where it lives in the DOM. A simple way to see what you’re working on.
 
 
-**npm:** [`domlink`](https://www.npmjs.com/package/domlink)
+**npm:** [`domlink`](https://www.npmjs.com/package/@domlink/domlink)
 
 ## Setup
 
 ```bash
-npm i -D domlink
-npx domlink init
+npm i -D @domlink/domlink
+npx @domlink/domlink init
 ```
 
 `init` will:
@@ -31,7 +31,7 @@ Then:
 // vite.config.ts
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import domlink from 'domlink/vite'
+import domlink from '@domlink/domlink/vite'
 
 export default defineConfig({
   // domlink() must come before React so line numbers stay accurate
@@ -50,14 +50,14 @@ Browser and IDE use **different** shortcuts.
 
 ### In the IDE (Cursor / VS Code)
 
-1. Make sure the companion extension is installed (`npx domlink init`, then reload the window)
+1. Make sure the companion extension is installed (`npx @domlink/domlink init`, then reload the window)
 2. Put the cursor on a source line
 3. Press **Alt+F**. The open localhost tab scrolls to that element in the DOM.
 
 Optional CLI:
 
 ```bash
-npx domlink flash src/App.tsx:12
+npx @domlink/domlink flash src/App.tsx:12
 ```
 
 ## Other editors
@@ -67,13 +67,13 @@ These use the CLI instead of the companion extension.
 **WebStorm / JetBrains** (External Tool):
 
 - Program: `npx` (or `npx.cmd` on Windows)
-- Arguments: `domlink flash $FilePathRelativeToProjectRoot$:$LineNumber$`
+- Arguments: `@domlink/domlink flash $FilePathRelativeToProjectRoot$:$LineNumber$`
 - Bind to a free shortcut (e.g. Ctrl+Alt+F)
 
 **Neovim**
 
 ```vim
-nnoremap <A-f> :execute '!npx domlink flash ' . expand('%:.') . ':' . line('.')<CR>
+nnoremap <A-f> :execute '!npx @domlink/domlink flash ' . expand('%:.') . ':' . line('.')<CR>
 ```
 
 **Zed** (`.zed/tasks.json`):
@@ -82,7 +82,7 @@ nnoremap <A-f> :execute '!npx domlink flash ' . expand('%:.') . ':' . line('.')<
 [
   {
     "label": "domlink flash",
-    "command": "npx domlink flash \"$ZED_RELATIVE_FILE:$ZED_ROW\""
+    "command": "npx @domlink/domlink flash \"$ZED_RELATIVE_FILE:$ZED_ROW\""
   }
 ]
 ```
@@ -90,9 +90,9 @@ nnoremap <A-f> :execute '!npx domlink flash ' . expand('%:.') . ':' . line('.')<
 ## CLI
 
 ```bash
-npx domlink init
-npx domlink flash <file:line> [--port 5173] [--host localhost]
-npx domlink help
+npx @domlink/domlink init
+npx @domlink/domlink flash <file:line> [--port 5173] [--host localhost]
+npx @domlink/domlink help
 ```
 
 ## How it works (dev-only)

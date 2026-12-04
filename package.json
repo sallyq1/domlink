@@ -6,10 +6,10 @@
     "playground"
   ],
   "scripts": {
-    "build": "npm run build -w domlink",
-    "dev": "npm run build -w domlink && npm run dev -w playground",
+    "build": "npm run build -w @domlink/domlink",
+    "dev": "npm run build -w @domlink/domlink && npm run dev -w playground",
     "playground": "npm run dev -w playground",
-    "prepare": "npm run build -w domlink",
+    "prepare": "npm run build -w @domlink/domlink",
     "smoke": "node scripts/smoke.mjs"
   },
   "engines": {
