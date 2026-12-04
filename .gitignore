@@ -1,0 +1,11 @@
+node_modules
+dist
+*.local
+.DS_Store
+*.log
+.domlink
+.cache
+coverage
+playground/dist
+packages/*/dist
+*.tsbuildinfo

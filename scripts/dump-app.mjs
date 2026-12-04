@@ -1,0 +1,5 @@
+const app = await fetch('http://localhost:5173/src/App.tsx').then((r) => r.text())
+console.log(app.slice(0, 1500))
+console.log('---')
+console.log('includes data-domlink', app.includes('data-domlink'))
+console.log('includes jsx', app.includes('jsx') || app.includes('React'))

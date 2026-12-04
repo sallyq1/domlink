@@ -1,0 +1,4 @@
+**/*.map
+**/.DS_Store
+**/.git*
+**/node_modules/**

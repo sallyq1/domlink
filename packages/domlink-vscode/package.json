@@ -1,0 +1,81 @@
+{
+  "name": "domlink",
+  "displayName": "domlink",
+  "description": "Click a DOM element to jump to the code, or click code to find it in the DOM, so you can easily see what you’re working on.",
+  "version": "0.1.2",
+  "publisher": "domlink",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://github.com/sallyq1/domlink#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sallyq1/domlink.git",
+    "directory": "packages/domlink-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/sallyq1/domlink/issues"
+  },
+  "qna": "https://github.com/sallyq1/domlink/issues",
+  "keywords": [
+    "devtools",
+    "vite",
+    "react",
+    "localhost",
+    "click-to-source",
+    "source",
+    "cursor",
+    "domlink"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "domlink.flashLine",
+        "title": "domlink: Show in browser"
+      },
+      {
+        "command": "domlink.reveal",
+        "title": "domlink: Reveal location"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "domlink.flashLine",
+        "key": "alt+btn1",
+        "mac": "alt+btn1",
+        "when": "editorTextFocus && !isInEmbeddedEditor"
+      },
+      {
+        "command": "domlink.flashLine",
+        "key": "alt+f",
+        "mac": "alt+f",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "domlink.flashLine",
+        "key": "ctrl+alt+f",
+        "mac": "cmd+alt+f",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "domlink",
+      "properties": {
+        "domlink.devServerPort": {
+          "type": "number",
+          "default": 0,
+          "description": "Override domlink Vite/dev server port (0 = auto-detect)"
+        }
+      }
+    }
+  }
+}

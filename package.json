@@ -1,0 +1,18 @@
+{
+  "name": "domlink-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/domlink",
+    "playground"
+  ],
+  "scripts": {
+    "build": "npm run build -w domlink",
+    "dev": "npm run build -w domlink && npm run dev -w playground",
+    "playground": "npm run dev -w playground",
+    "prepare": "npm run build -w domlink",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
